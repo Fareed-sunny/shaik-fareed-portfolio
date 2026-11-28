@@ -26,8 +26,6 @@
   let activePalette = palettes[0];
   let autoCycle = !reducedMotion;
 
-  const swatches = [...document.querySelectorAll('.palette-controls .swatch')];
-  const autoCycleBtn = document.getElementById('auto-cycle-btn');
   let globeColorCallback = null;
 
   const applyPalette = idx => {
@@ -42,30 +40,13 @@
     root.style.setProperty('--green', activePalette.success);
     root.style.setProperty('--green-rgb', activePalette.successRgb);
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', activePalette.primary);
-    swatches.forEach((btn, i) => btn.classList.toggle('active', i === paletteIndex));
     if (typeof globeColorCallback === 'function') globeColorCallback(activePalette);
   };
 
   applyPalette(0);
 
-  swatches.forEach(btn => {
-    btn.addEventListener('click', () => {
-      autoCycle = false;
-      if (autoCycleBtn) autoCycleBtn.classList.remove('active');
-      applyPalette(Number(btn.dataset.palette || 0));
-    });
-  });
-
-  if (autoCycleBtn) {
-    autoCycleBtn.addEventListener('click', () => {
-      autoCycle = !autoCycle;
-      autoCycleBtn.classList.toggle('active', autoCycle);
-    });
-  }
-
   if (!reducedMotion) {
     window.setInterval(() => {
-      if (!autoCycle) return;
       applyPalette((paletteIndex + 1) % palettes.length);
     }, 3500);
   }
@@ -168,7 +149,6 @@
       { cls: '', text: '  experience   - Summarize Supraja, Cisco & Sunglare roles' },
       { cls: '', text: '  contact      - Show email, phone, LinkedIn & GitHub' },
       { cls: '', text: '  resume       - Open Shaik_Fareed_Resume.pdf in new tab' },
-      { cls: '', text: '  theme        - Cycle neon color theme' },
       { cls: '', text: '  clear        - Clear terminal output' }
     ],
     projects: [
@@ -220,14 +200,6 @@
       line.textContent = '[OPENING] assets/Shaik_Fareed_Resume.pdf ...';
       cliHistory.appendChild(line);
       window.open('assets/Shaik_Fareed_Resume.pdf', '_blank', 'noopener');
-    } else if (cmd === 'theme') {
-      autoCycle = false;
-      autoCycleBtn?.classList.remove('active');
-      applyPalette((paletteIndex + 1) % palettes.length);
-      const line = document.createElement('div');
-      line.className = 'cli-line accent';
-      line.textContent = `[THEME] Switched active neon profile to ${activePalette.name.toUpperCase()}.`;
-      cliHistory.appendChild(line);
     } else if (commandResponses[cmd]) {
       commandResponses[cmd].forEach(item => {
         const line = document.createElement('div');
