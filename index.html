@@ -13,8 +13,7 @@
   <meta property="og:site_name" content="Shaik Fareed Cybersecurity Portfolio">
   <meta property="og:title" content="Shaik Fareed | Cybersecurity • VAPT • Web Application Security • AppSec">
   <meta property="og:description" content="Explore Shaik Fareed's VAPT, web application security, AppSec, and SOC triage projects, achievements, experience, and certifications.">
-  <meta property="og:url" content="https://fareed-sunny.github.io/shaik-fareed-portfolio/">
-  <meta property="og:image" content="https://fareed-sunny.github.io/shaik-fareed-portfolio/assets/social-preview.png">
+  <meta property="og:image" content="assets/social-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Shaik Fareed cybersecurity portfolio social preview">
@@ -22,9 +21,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Shaik Fareed | Cybersecurity • VAPT • Web Application Security • AppSec">
   <meta name="twitter:description" content="Cybersecurity portfolio featuring practical VAPT, AppSec, SOC triage, and secure data sanitization projects.">
-  <meta name="twitter:image" content="https://fareed-sunny.github.io/shaik-fareed-portfolio/assets/social-preview.png">
+  <meta name="twitter:image" content="assets/social-preview.png">
 
-  <link rel="canonical" href="https://fareed-sunny.github.io/shaik-fareed-portfolio/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <title>Shaik Fareed | Cybersecurity Portfolio</title>
@@ -34,8 +32,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Shaik Fareed",
-    "url": "https://fareed-sunny.github.io/shaik-fareed-portfolio/",
-    "image": "https://fareed-sunny.github.io/shaik-fareed-portfolio/assets/social-preview.png",
+    "image": "assets/social-preview.png",
     "jobTitle": "Cybersecurity Engineering Student",
     "description": "Cybersecurity Engineering student specializing in Vulnerability Assessment & Penetration Testing (VAPT), Web Application Security, AppSec, and SOC analysis.",
     "email": "mailto:shaikfareed54341@gmail.com",
@@ -75,12 +72,30 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- 3D WebGL Globe + 2D Particle Network -->
+  <canvas id="globe-canvas" aria-hidden="true"></canvas>
   <canvas id="threat-map" aria-hidden="true"></canvas>
   <canvas id="cyber-canvas" aria-hidden="true"></canvas>
-  <div class="threat-status" aria-hidden="true">
+
+  <!-- Live Telemetry + Palette Controller -->
+  <div class="threat-status" aria-label="Telemetry and theme controls">
     <span class="threat-status-dot"></span>
-    <div><strong>GLOBAL THREAT FEED</strong><small>SIMULATED TELEMETRY · <b id="threat-count">0000</b> EVENTS</small></div>
+    <div>
+      <strong>3D THREAT GLOBE // INDIA NODE</strong>
+      <small>LIVE TELEMETRY · <b id="threat-count">2847</b> EVENTS</small>
+    </div>
+    <div class="palette-controls" role="group" aria-label="Neon color theme">
+      <button type="button" class="swatch active" data-palette="0" title="Cyber Cyan" style="--sw:#00f6ff"></button>
+      <button type="button" class="swatch" data-palette="1" title="Crimson Red" style="--sw:#ff243b"></button>
+      <button type="button" class="swatch" data-palette="2" title="Neon Lime" style="--sw:#b6ff00"></button>
+      <button type="button" class="swatch" data-palette="3" title="Solar Gold" style="--sw:#ffd166"></button>
+      <button type="button" class="swatch" data-palette="4" title="Phantom Violet" style="--sw:#a855f7"></button>
+      <button type="button" class="auto-cycle-btn active" id="auto-cycle-btn" title="Toggle auto palette rotation">AUTO</button>
+    </div>
   </div>
+
   <div class="noise" aria-hidden="true"></div>
   <div class="scanlines" aria-hidden="true"></div>
   <div class="cursor-aura" aria-hidden="true"></div>
@@ -112,7 +127,7 @@
       <div class="shell hero-layout">
         <div class="hero-copy reveal">
           <div class="availability"><i></i> OPEN TO CYBERSECURITY ANALYST, VAPT &amp; APPSEC ROLES</div>
-          <p class="command-label">root@fareed:~/portfolio$ <span>initialize-profile</span></p>
+          <p class="command-label">root@fareed:~/portfolio$ <span>initialize-profile --3d-telemetry</span></p>
           <h1 id="hero-title">
             <span class="intro">I secure what</span>
             <span class="glitch" data-text="OTHERS OVERLOOK.">OTHERS OVERLOOK.</span>
@@ -123,8 +138,8 @@
           </p>
 
           <div class="hero-actions">
-            <a class="cyber-button primary" href="#projects"><span>Explore Security Work</span><b>→</b></a>
-            <a class="cyber-button ghost" href="assets/Shaik_Fareed_Resume.pdf" target="_blank" rel="noopener"><span>View Resume</span><b>↗</b></a>
+            <a class="cyber-button primary magnetic" href="#projects"><span>Explore Security Work</span><b>→</b></a>
+            <a class="cyber-button ghost magnetic" href="assets/Shaik_Fareed_Resume.pdf" target="_blank" rel="noopener"><span>View Resume</span><b>↗</b></a>
           </div>
 
           <div class="social-strip" aria-label="Professional links">
@@ -136,29 +151,38 @@
         </div>
 
         <div class="hero-console reveal" aria-label="Interactive cybersecurity profile terminal">
-          <div class="console-frame">
+          <div class="console-frame tilt-card" data-tilt-max="6">
             <div class="console-topbar">
               <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
-              <p>fareed@cybersec: ~/profile</p>
-              <span class="encrypted">AES-256</span>
+              <p>fareed@cybersec: ~/interactive-shell</p>
+              <span class="encrypted">INTERACTIVE</span>
             </div>
-            <div class="console-body">
-              <div class="system-line"><span>[SYSTEM]</span> Identity verified. Secure session established.</div>
+            <div class="console-body" id="terminal-output">
+              <div class="system-line"><span>[SYSTEM]</span> Interactive CLI active. Type <b>help</b> below or click a quick command.</div>
               <p><b>$</b> whoami</p>
-              <div class="terminal-result accent">Shaik Fareed</div>
+              <div class="terminal-result accent">Shaik Fareed — Cybersecurity Engineering Student (2024–2027)</div>
               <p><b>$</b> cat specialization.json</p>
               <pre class="terminal-result"><code>{
-  "focus": ["VAPT", "Web AppSec", "SOC Analysis"],
-  "mindset": "secure-by-design",
+  "focus": ["VAPT", "Web AppSec", "SOC Analysis", "Digital Forensics"],
+  "location": "Dharmavaram, Andhra Pradesh, IN",
   "status": "ready_for_opportunity"
 }</code></pre>
-              <p><b>$</b> run portfolio_scan --mode recruiter</p>
-              <div class="scan-progress" aria-label="Recruiter portfolio scan">
-                <span></span>
-              </div>
-              <div class="terminal-result success">[PASS] Practical projects and verified achievements detected.</div>
-              <p class="typing-row"><b>$</b> <span id="terminal-typing"></span><i></i></p>
+              <div id="cli-history"></div>
             </div>
+            <div class="cli-quickbar" aria-label="Quick terminal commands">
+              <button type="button" data-cmd="help">help</button>
+              <button type="button" data-cmd="projects">projects</button>
+              <button type="button" data-cmd="skills">skills</button>
+              <button type="button" data-cmd="achievements">rank</button>
+              <button type="button" data-cmd="resume">resume</button>
+              <button type="button" data-cmd="clear">clear</button>
+            </div>
+            <form class="cli-input-row" id="cli-form" autocomplete="off">
+              <label for="cli-input" class="sr-only">Terminal command</label>
+              <span>$</span>
+              <input id="cli-input" type="text" placeholder="Type 'help', 'projects', 'skills', 'contact'..." aria-label="Type a terminal command">
+              <button type="submit">RUN</button>
+            </form>
           </div>
 
           <div class="floating-stat stat-one">
@@ -185,7 +209,7 @@
     <section class="section about-section" id="about" aria-labelledby="about-title">
       <div class="shell split-layout">
         <div class="section-heading reveal">
-          <p class="section-code">01 // IDENTITY</p>
+          <p class="section-code scramble-text">01 // IDENTITY</p>
           <h2 id="about-title">Built to find the weakness<br><span>before attackers do.</span></h2>
         </div>
         <div class="about-copy reveal">
@@ -203,27 +227,30 @@
     <section class="section skills-section" id="skills" aria-labelledby="skills-title">
       <div class="shell">
         <div class="section-heading centered reveal">
-          <p class="section-code">02 // SECURITY STACK</p>
+          <p class="section-code scramble-text">02 // SECURITY STACK</p>
           <h2 id="skills-title">Technical capabilities</h2>
           <p>A practical skill set centered on offensive testing, application security, SOC triage, digital forensics, and security engineering.</p>
         </div>
 
         <div class="skill-matrix">
-          <article class="skill-card featured reveal">
+          <article class="skill-card featured tilt-card reveal" data-tilt-max="8">
+            <div class="card-glare" aria-hidden="true"></div>
             <div class="card-corners" aria-hidden="true"></div>
             <div class="skill-icon">01</div>
             <h3>VAPT &amp; Web AppSec</h3>
             <p>VAPT, Web Application Security, AppSec, OWASP Top 10, Red Teaming, and Vulnerability Management using Burp Suite, Nmap, Metasploit, and Ghidra.</p>
             <div class="signal-bars" aria-label="Primary focus strength"><span></span><span></span><span></span><span></span><span></span></div>
           </article>
-          <article class="skill-card reveal">
+          <article class="skill-card tilt-card reveal" data-tilt-max="8">
+            <div class="card-glare" aria-hidden="true"></div>
             <div class="card-corners" aria-hidden="true"></div>
             <div class="skill-icon">02</div>
             <h3>SOC, Forensics &amp; Network</h3>
             <p>Incident Response, Risk Assessment, Digital Forensics, Network Security, and OSINT with Wireshark, Volatility 3, OpenSSL, and Cisco Packet Tracer.</p>
             <div class="signal-bars four" aria-label="Strong focus strength"><span></span><span></span><span></span><span></span><span></span></div>
           </article>
-          <article class="skill-card reveal">
+          <article class="skill-card tilt-card reveal" data-tilt-max="8">
+            <div class="card-glare" aria-hidden="true"></div>
             <div class="card-corners" aria-hidden="true"></div>
             <div class="skill-icon">03</div>
             <h3>Languages, Web &amp; Platforms</h3>
@@ -241,7 +268,7 @@
     <section class="section achievements-section" id="achievements" aria-labelledby="achievements-title">
       <div class="shell split-layout achievement-layout">
         <div class="section-heading reveal">
-          <p class="section-code">03 // PROOF OF WORK</p>
+          <p class="section-code scramble-text">03 // PROOF OF WORK</p>
           <h2 id="achievements-title">Competitive results.<br><span>Measurable impact.</span></h2>
           <p>Achievements, challenge podiums, and hands-on labs demonstrating practical security execution under competitive and investigative conditions.</p>
           <a class="inline-link" href="https://ctftime.org/team/437108" target="_blank" rel="noopener noreferrer">Open CTFtime profile <span>↗</span></a>
@@ -283,12 +310,13 @@
     <section class="section projects-section" id="projects" aria-labelledby="projects-title">
       <div class="shell">
         <div class="section-heading reveal">
-          <p class="section-code">04 // SECURITY PROJECTS</p>
+          <p class="section-code scramble-text">04 // SECURITY PROJECTS</p>
           <h2 id="projects-title">Tools that solve<br><span>real security problems.</span></h2>
         </div>
 
         <div class="project-stack">
-          <article class="project-case reveal">
+          <article class="project-case tilt-card reveal" data-tilt-max="4">
+            <div class="card-glare" aria-hidden="true"></div>
             <div class="project-visual scanner-visual" aria-hidden="true">
               <div class="browser-frame">
                 <div class="browser-top"><i></i><i></i><i></i><span>eml://soc-triage.local</span></div>
@@ -318,7 +346,8 @@
             </div>
           </article>
 
-          <article class="project-case reverse reveal">
+          <article class="project-case reverse tilt-card reveal" data-tilt-max="4">
+            <div class="card-glare" aria-hidden="true"></div>
             <div class="project-visual scanner-visual" aria-hidden="true">
               <div class="browser-frame">
                 <div class="browser-top"><i></i><i></i><i></i><span>https://target.local</span></div>
@@ -348,7 +377,8 @@
             </div>
           </article>
 
-          <article class="project-case reveal">
+          <article class="project-case tilt-card reveal" data-tilt-max="4">
+            <div class="card-glare" aria-hidden="true"></div>
             <div class="project-visual datazero-visual" aria-hidden="true">
               <div class="data-core">
                 <div class="core-ring r1"></div><div class="core-ring r2"></div><div class="core-ring r3"></div>
@@ -376,7 +406,8 @@
             </div>
           </article>
 
-          <article class="project-case reverse reveal">
+          <article class="project-case reverse tilt-card reveal" data-tilt-max="4">
+            <div class="card-glare" aria-hidden="true"></div>
             <div class="project-visual scanner-visual" aria-hidden="true">
               <div class="browser-frame">
                 <div class="browser-top"><i></i><i></i><i></i><span>https://resham.provenance</span></div>
@@ -412,7 +443,7 @@
     <section class="section experience-section" id="experience" aria-labelledby="experience-title">
       <div class="shell split-layout">
         <div class="section-heading sticky reveal">
-          <p class="section-code">05 // FIELD EXPERIENCE</p>
+          <p class="section-code scramble-text">05 // FIELD EXPERIENCE</p>
           <h2 id="experience-title">Internship<br><span>experience.</span></h2>
           <p>Applied technical learning across VAPT, SOC analysis, digital forensics, enterprise networking, and data engineering.</p>
         </div>
@@ -448,7 +479,7 @@
     <section class="section credentials-section" id="credentials" aria-labelledby="credentials-title">
       <div class="shell">
         <div class="section-heading reveal">
-          <p class="section-code">06 // CREDENTIALS</p>
+          <p class="section-code scramble-text">06 // CREDENTIALS</p>
           <h2 id="credentials-title">Continuous learning,<br><span>validated knowledge.</span></h2>
         </div>
         <div class="credential-list">
@@ -462,9 +493,10 @@
 
     <section class="education-section">
       <div class="shell">
-        <article class="education-card reveal">
+        <article class="education-card tilt-card reveal" data-tilt-max="3">
+          <div class="card-glare" aria-hidden="true"></div>
           <div>
-            <p class="section-code">07 // EDUCATION</p>
+            <p class="section-code scramble-text">07 // EDUCATION</p>
             <h2>Bachelor of Technology in<br>Computer Science Engineering (Cyber Security)</h2>
             <p>Madanapalle Institute of Technology &amp; Science · Kadiri Road, Andhra Pradesh</p>
           </div>
@@ -476,12 +508,12 @@
     <section class="section contact-section" id="contact" aria-labelledby="contact-title">
       <div class="shell contact-panel reveal">
         <div class="contact-copy">
-          <p class="section-code">08 // SECURE CONNECTION</p>
+          <p class="section-code scramble-text">08 // SECURE CONNECTION</p>
           <h2 id="contact-title">Looking for a security-focused<br><span>problem solver?</span></h2>
           <p>Seeking an entry-level Cybersecurity Analyst, VAPT, or AppSec role to identify and mitigate organizational security risks.</p>
         </div>
         <div class="contact-actions">
-          <a class="contact-primary" href="mailto:shaikfareed54341@gmail.com?subject=Cybersecurity%20Opportunity%20for%20Shaik%20Fareed">Start a conversation <span>↗</span></a>
+          <a class="contact-primary magnetic" href="mailto:shaikfareed54341@gmail.com?subject=Cybersecurity%20Opportunity%20for%20Shaik%20Fareed">Start a conversation <span>↗</span></a>
           <a href="tel:+918374030403"><small>PHONE</small><strong>+91 8374030403</strong></a>
           <a href="mailto:shaikfareed54341@gmail.com"><small>EMAIL</small><strong>shaikfareed54341@gmail.com</strong></a>
           <a href="https://www.linkedin.com/in/fareed2708/" target="_blank" rel="noopener noreferrer"><small>LINKEDIN</small><strong>linkedin.com/in/fareed2708</strong></a>
@@ -497,6 +529,7 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
