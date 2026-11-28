@@ -25,7 +25,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Fira+Code:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <title>Shaik Fareed | Cybersecurity Portfolio</title>
@@ -80,23 +80,60 @@
   <!-- 3D WebGL Globe + Hacker Emblem + 2D Particle Network -->
   <canvas id="globe-canvas" aria-hidden="true"></canvas>
   <div class="hacker-emblem" aria-hidden="true">
-    <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Outer HUD Rotating Rings -->
-      <circle class="hud-ring-outer" cx="130" cy="130" r="120" stroke="currentColor" stroke-width="1" stroke-dasharray="14 8 4 8" opacity="0.45"/>
-      <circle class="hud-ring-inner" cx="130" cy="130" r="102" stroke="currentColor" stroke-width="1.2" stroke-dasharray="48 18" opacity="0.6"/>
-      <!-- Hexagonal Cyber Shield -->
-      <polygon points="130,22 222,75 222,185 130,238 38,185 38,75" stroke="currentColor" stroke-width="1.4" fill="rgba(0,0,0,0.22)" opacity="0.72"/>
-      <!-- Hacker Hood Silhouette -->
-      <path d="M130 46C92 46 66 76 62 118L56 174C76 192 102 202 130 202C158 202 184 192 204 174L198 118C194 76 168 46 130 46Z" stroke="currentColor" stroke-width="2" fill="rgba(5,14,22,0.55)"/>
-      <path d="M130 56C101 56 82 80 79 114L75 162C91 174 110 181 130 181C150 181 169 174 185 162L181 114C178 80 159 56 130 56Z" stroke="currentColor" stroke-width="1.2" opacity="0.65"/>
-      <!-- Shadowed Face & Glowing Cyber Visor Eyes -->
-      <path d="M96 112L122 121L116 131L93 123Z" fill="currentColor" class="hacker-eye"/>
-      <path d="M164 112L138 121L144 131L167 123Z" fill="currentColor" class="hacker-eye"/>
-      <!-- Cyber Mask / Circuit Lines -->
-      <path d="M98 148H162M106 158H154M116 168H144" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
-      <!-- HUD Crosshairs -->
-      <path d="M130 6V20M130 240V254M6 130H20M240 130H254" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
-      <text x="130" y="218" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" letter-spacing="2.5" opacity="0.85">ROOT // ACCESS</text>
+    <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="hackerCoreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.24"/>
+          <stop offset="70%" stop-color="currentColor" stop-opacity="0.04"/>
+          <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="maskMetal" x1="160" y1="55" x2="160" y2="265" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.28"/>
+          <stop offset="50%" stop-color="#050d16" stop-opacity="0.88"/>
+          <stop offset="100%" stop-color="currentColor" stop-opacity="0.22"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Ambient Core Glow -->
+      <circle cx="160" cy="160" r="145" fill="url(#hackerCoreGlow)"/>
+
+      <!-- Outer Tactical HUD Rings & Degree Ticks -->
+      <circle class="hud-ring-outer" cx="160" cy="160" r="144" stroke="currentColor" stroke-width="1" stroke-dasharray="18 6 3 6" opacity="0.5"/>
+      <circle class="hud-ring-inner" cx="160" cy="160" r="126" stroke="currentColor" stroke-width="1.4" stroke-dasharray="60 22 10 22" opacity="0.65"/>
+
+      <!-- Left & Right Cyber Circuit Wings -->
+      <path d="M36 132H64L78 146M28 160H62M36 188H64L78 174" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+      <circle cx="28" cy="160" r="3" fill="currentColor"/>
+      <circle cx="36" cy="132" r="2.5" fill="currentColor"/>
+      <circle cx="36" cy="188" r="2.5" fill="currentColor"/>
+
+      <path d="M284 132H256L242 146M292 160H258M284 188H256L242 174" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+      <circle cx="292" cy="160" r="3" fill="currentColor"/>
+      <circle cx="284" cy="132" r="2.5" fill="currentColor"/>
+      <circle cx="284" cy="188" r="2.5" fill="currentColor"/>
+
+      <!-- Sharp Angular Cyber Hood -->
+      <path d="M160 44L104 72L82 134L90 212L160 256L230 212L238 134L216 72L160 44Z" fill="url(#maskMetal)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M160 58L115 82L98 136L104 202L160 238L216 202L222 136L205 82L160 58Z" stroke="currentColor" stroke-width="1" opacity="0.55" stroke-linejoin="round"/>
+
+      <!-- Sculpted Cyber-Hacker Faceplate -->
+      <path d="M160 88L122 104L116 154L132 198L160 218L188 198L204 154L198 104L160 88Z" fill="#040b13" fill-opacity="0.86" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+
+      <!-- Glowing Tactical AR Visor Eyes -->
+      <path class="hacker-eye" d="M124 134L152 144L146 153L121 143Z" fill="currentColor"/>
+      <path class="hacker-eye" d="M196 134L168 144L174 153L199 143Z" fill="currentColor"/>
+      <!-- Brow Ridge Accent -->
+      <path d="M120 127L154 139M200 127L166 139" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+
+      <!-- Cyber Respirator / Anonymous Smirk Grill -->
+      <path d="M134 176L148 184H172L186 176" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M142 191H178M149 199H171" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+      <!-- Cheek Vents -->
+      <path d="M123 162L133 167M123 169L133 174M197 162L187 167M197 169L187 174" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+
+      <!-- Top & Bottom HUD Telemetry Markers -->
+      <path d="M150 24L160 14L170 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="160" y="280" text-anchor="middle" fill="currentColor" font-family="Fira Code, monospace" font-size="9.5" font-weight="700" letter-spacing="3">SEC // OPS</text>
     </svg>
   </div>
   <canvas id="threat-map" aria-hidden="true"></canvas>

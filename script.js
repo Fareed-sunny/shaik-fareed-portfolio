@@ -320,7 +320,7 @@
     camera.position.set(0, 0.35, 6.4);
 
     const globeGroup = new THREE.Group();
-    globeGroup.position.set(window.innerWidth > 980 ? 1.85 : 0, -0.15, 0);
+    globeGroup.position.set(window.innerWidth > 980 ? 2.05 : 0.45, -0.15, 0);
     scene.add(globeGroup);
 
     const RADIUS = 2.05;
@@ -517,7 +517,7 @@
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
-      globeGroup.position.x = window.innerWidth > 980 ? 1.85 : 0;
+      globeGroup.position.x = window.innerWidth > 980 ? 2.05 : 0.45;
     }, { passive: true });
 
     document.addEventListener('visibilitychange', () => {
