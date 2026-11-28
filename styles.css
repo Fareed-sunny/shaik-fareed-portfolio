@@ -23,7 +23,8 @@
   --radius: 18px;
   --mono: "Share Tech Mono", Consolas, monospace;
   --sans: "Rajdhani", Inter, system-ui, sans-serif;
-  --display: "Audiowide", "Rajdhani", sans-serif;
+  --display: "Orbitron", "Chakra Petch", sans-serif;
+  --glitch-font: "Rubik Glitch", "Orbitron", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -1053,4 +1054,174 @@ img, svg { display: block; max-width: 100%; }
   inset: -80px;
   border: 1px dashed rgba(var(--neon-rgb), 0.35);
   animation: coreSpinCW 24s linear infinite !important;
+}
+
+
+/* ==========================================================================
+   TYPOGRAPHY PROPORTION TUNING (AUDIOWIDE HEADINGS + RAJDHANI BODY)
+   ========================================================================== */
+body {
+  font-size: 1.12rem;
+  line-height: 1.62;
+}
+
+.hero h1 {
+  font-size: clamp(2.15rem, 3.9vw, 3.85rem);
+  line-height: 1.08;
+}
+
+.hero h1 .intro {
+  font-size: 0.76em;
+}
+
+.hero-summary {
+  font-size: 1.12rem;
+  line-height: 1.62;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.75rem, 3.1vw, 3.05rem);
+  line-height: 1.14;
+}
+
+.project-content h3 {
+  font-size: clamp(1.45rem, 2.4vw, 2.25rem);
+  line-height: 1.12;
+}
+
+.project-content > p:not(.project-role, .project-tagline),
+.project-content ul,
+.timeline-entry > p:not(.timeline-date),
+.skill-card p,
+.about-copy > p:not(.lead) {
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+
+.education-card h2,
+.contact-copy h2 {
+  font-size: clamp(1.7rem, 3vw, 2.95rem);
+  line-height: 1.12;
+}
+
+
+/* ==========================================================================
+   BOLD CYBER-GLITCH HEADINGS (INSPIRED BY SDGLITCHDEMO REGULAR)
+   ========================================================================== */
+.hero h1 .glitch {
+  font-family: var(--glitch-font);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-shadow:
+    -2px 0 rgba(var(--violet-rgb), 0.75),
+    2px 0 rgba(var(--green-rgb), 0.75),
+    0 0 24px rgba(var(--neon-rgb), 0.4);
+  animation: cyberGlitchMain 4.5s infinite;
+}
+
+.hero h1 .glitch::before,
+.hero h1 .glitch::after {
+  opacity: 0.75;
+}
+
+.hero h1 .glitch::before {
+  animation: glitchTop 2.8s steps(2, end) infinite;
+}
+
+.hero h1 .glitch::after {
+  animation: glitchBottom 2.2s steps(2, end) infinite;
+}
+
+.hero h1 .intro {
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.section-heading h2,
+.project-content h3,
+.education-card h2,
+.contact-copy h2,
+.brand-name,
+.achievement-rank,
+.floating-stat strong {
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.cyber-glitch-heading {
+  position: relative;
+  display: inline-block;
+  text-shadow:
+    -1.5px 0 rgba(var(--violet-rgb), 0.65),
+    1.5px 0 rgba(var(--green-rgb), 0.65),
+    0 0 18px rgba(var(--neon-rgb), 0.25);
+  animation: cyberGlitchSubtle 5.5s infinite;
+}
+
+.cyber-glitch-heading::before,
+.cyber-glitch-heading::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cyber-glitch-heading::before {
+  color: var(--violet);
+  transform: translateX(-2px);
+  opacity: 0.6;
+  animation: glitchTop 3.6s steps(2, end) infinite;
+}
+
+.cyber-glitch-heading::after {
+  color: var(--green);
+  transform: translateX(2px);
+  opacity: 0.55;
+  animation: glitchBottom 3.1s steps(2, end) infinite;
+}
+
+.cyber-glitch-heading:hover {
+  text-shadow:
+    -3px 0 rgba(var(--violet-rgb), 0.9),
+    3px 0 rgba(var(--green-rgb), 0.9),
+    0 0 26px rgba(var(--neon-rgb), 0.5);
+}
+
+@keyframes cyberGlitchMain {
+  0%, 88%, 100% {
+    transform: translate(0, 0) skewX(0deg);
+  }
+  90% {
+    transform: translate(-3px, 1px) skewX(-6deg);
+  }
+  92% {
+    transform: translate(3px, -1px) skewX(5deg);
+  }
+  94% {
+    transform: translate(-2px, 0) skewX(-3deg);
+  }
+  96% {
+    transform: translate(2px, 1px) skewX(2deg);
+  }
+}
+
+@keyframes cyberGlitchSubtle {
+  0%, 91%, 100% {
+    transform: translate(0, 0) skewX(0deg);
+  }
+  93% {
+    transform: translate(-2px, 0) skewX(-4deg);
+  }
+  95% {
+    transform: translate(2px, 0) skewX(3deg);
+  }
+  97% {
+    transform: translate(-1px, 0) skewX(-2deg);
+  }
 }

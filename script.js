@@ -12,6 +12,14 @@
 
   if (year) year.textContent = String(new Date().getFullYear());
 
+  // Apply bold cyber-glitch layer to all main section & card headings
+  document.querySelectorAll('.section-heading h2, .project-content h3, .education-card h2, .contact-copy h2').forEach(el => {
+    const plain = el.innerText.replace(/\s+/g, ' ').trim();
+    el.setAttribute('data-text', plain);
+    el.classList.add('cyber-glitch-heading');
+  });
+
+
   // -------------------------------------------------------------------------
   // 1. NEON PALETTE ENGINE (AUTO + MANUAL SWATCHES)
   // -------------------------------------------------------------------------
