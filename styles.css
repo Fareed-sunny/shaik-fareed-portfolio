@@ -21,9 +21,9 @@
   --glow: 0 0 28px rgba(var(--neon-rgb), .22);
   --shell: min(1180px, calc(100vw - 42px));
   --radius: 18px;
-  --mono: "Fira Code", "SFMono-Regular", Consolas, monospace;
-  --sans: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
-  --display: "Chakra Petch", "Plus Jakarta Sans", sans-serif;
+  --mono: "Share Tech Mono", Consolas, monospace;
+  --sans: "Rajdhani", Inter, system-ui, sans-serif;
+  --display: "Audiowide", "Rajdhani", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -41,7 +41,8 @@ body {
     var(--bg);
   color: var(--text);
   font-family: var(--sans);
-  line-height: 1.65;
+  font-size: 1.06rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -68,13 +69,13 @@ img, svg { display: block; max-width: 100%; }
 .cursor-aura {
   position: fixed;
   z-index: 30;
-  width: 340px;
-  height: 340px;
+  width: 210px;
+  height: 210px;
   left: 0;
   top: 0;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(var(--neon-rgb), .14), rgba(var(--neon-rgb), .04) 40%, transparent 70%);
+  background: radial-gradient(circle, rgba(var(--neon-rgb), .065), rgba(var(--neon-rgb), .018) 45%, transparent 70%);
   transform: translate3d(calc(var(--mouse-x, -500px) - 50%), calc(var(--mouse-y, -500px) - 50%), 0);
   will-change: transform;
   transition: opacity .2s ease;
@@ -82,14 +83,14 @@ img, svg { display: block; max-width: 100%; }
 .cursor-dot {
   position: fixed;
   z-index: 9998;
-  width: 10px;
-  height: 10px;
+  width: 7px;
+  height: 7px;
   left: 0;
   top: 0;
   border-radius: 50%;
-  border: 1.5px solid var(--cyan);
-  background: rgba(var(--neon-rgb), 0.35);
-  box-shadow: 0 0 12px var(--cyan);
+  border: 1px solid rgba(var(--neon-rgb), 0.75);
+  background: rgba(var(--neon-rgb), 0.22);
+  box-shadow: 0 0 6px rgba(var(--neon-rgb), 0.45);
   pointer-events: none;
   transform: translate3d(calc(var(--mouse-x, -100px) - 50%), calc(var(--mouse-y, -100px) - 50%), 0);
   will-change: transform;
@@ -584,8 +585,8 @@ img, svg { display: block; max-width: 100%; }
   z-index: 4;
   opacity: 0;
   background: radial-gradient(
-    420px circle at var(--glare-x, 50%) var(--glare-y, 50%),
-    rgba(var(--neon-rgb), 0.14),
+    280px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(var(--neon-rgb), 0.065),
     transparent 65%
   );
   transition: opacity 0.25s ease;
@@ -948,7 +949,7 @@ img, svg { display: block; max-width: 100%; }
 
 .float-field:hover {
   border-color: var(--line-bright);
-  box-shadow: var(--glass-inner-highlight), 0 22px 55px rgba(0, 0, 0, 0.38), 0 0 26px rgba(var(--neon-rgb), 0.14);
+  box-shadow: var(--glass-inner-highlight), 0 18px 42px rgba(0, 0, 0, 0.32), 0 0 14px rgba(var(--neon-rgb), 0.07);
 }
 
 @media (max-width: 1180px) {
@@ -973,4 +974,83 @@ img, svg { display: block; max-width: 100%; }
   .cursor-aura {
     display: none;
   }
+}
+
+
+/* ==========================================================================
+   DATAZERO 0% CONCENTRIC CIRCLES SPIN & DISTINCT CYBER FONT OVERRIDES
+   ========================================================================== */
+.hero h1 .intro {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 0.78em;
+  letter-spacing: 0.02em;
+}
+
+.hero h1 .glitch {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.section-heading h2,
+.project-content h3,
+.education-card h2,
+.contact-copy h2,
+.brand-name,
+.achievement-rank,
+.floating-stat strong {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+@keyframes coreSpinCW {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes coreSpinCCW {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.data-core {
+  position: relative;
+  z-index: 2;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(var(--neon-rgb), 0.42);
+  box-shadow: inset 0 0 38px rgba(var(--neon-rgb), 0.08), 0 0 42px rgba(var(--neon-rgb), 0.12);
+}
+
+.data-core strong {
+  font-family: var(--display);
+  font-weight: 400;
+}
+
+.data-core .core-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.data-core .core-ring.r1 {
+  inset: -26px;
+  border: 1.5px dashed rgba(var(--neon-rgb), 0.55);
+  animation: coreSpinCW 12s linear infinite !important;
+}
+
+.data-core .core-ring.r2 {
+  inset: -52px;
+  border: 1.5px dashed rgba(var(--violet-rgb), 0.5);
+  animation: coreSpinCCW 17s linear infinite !important;
+}
+
+.data-core .core-ring.r3 {
+  inset: -80px;
+  border: 1px dashed rgba(var(--neon-rgb), 0.35);
+  animation: coreSpinCW 24s linear infinite !important;
 }
