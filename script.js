@@ -237,17 +237,35 @@
   let mouseNormX = 0;
   let mouseNormY = 0;
 
+  const floatFields = [...document.querySelectorAll('.float-field')];
+
   if (window.matchMedia('(pointer: fine)').matches && !reducedMotion) {
     window.addEventListener('pointermove', event => {
-      root.style.setProperty('--mouse-x', `${event.clientX - 250}px`);
-      root.style.setProperty('--mouse-y', `${event.clientY - 250}px`);
+      // Exact cursor coordinates (0px offset)
+      root.style.setProperty('--mouse-x', `${event.clientX}px`);
+      root.style.setProperty('--mouse-y', `${event.clientY}px`);
       mouseNormX = (event.clientX / window.innerWidth) * 2 - 1;
       mouseNormY = (event.clientY / window.innerHeight) * 2 - 1;
+
+      // Subtle magnetic float on visible non-hovered fields based on cursor movement
+      floatFields.forEach((field, idx) => {
+        if (field.dataset.hovered === '1') return;
+        const rect = field.getBoundingClientRect();
+        if (rect.bottom < -60 || rect.top > window.innerHeight + 60) return;
+        const depth = ((idx % 3) + 1) * 2.2;
+        const shiftX = (-mouseNormX * depth).toFixed(2);
+        const shiftY = (-mouseNormY * depth).toFixed(2);
+        field.style.transform = `translate3d(${shiftX}px, ${shiftY}px, 0)`;
+      });
     }, { passive: true });
 
     document.querySelectorAll('.tilt-card').forEach(card => {
       const maxTilt = Number(card.dataset.tiltMax || 6);
+      card.addEventListener('pointerenter', () => {
+        card.dataset.hovered = '1';
+      });
       card.addEventListener('pointermove', e => {
+        card.dataset.hovered = '1';
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
@@ -255,12 +273,13 @@
         const py = y / rect.height;
         const rotY = (px - 0.5) * maxTilt * 2;
         const rotX = (0.5 - py) * maxTilt * 2;
-        card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+        card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-6px) scale(1.01)`;
         card.style.setProperty('--glare-x', `${x}px`);
         card.style.setProperty('--glare-y', `${y}px`);
       });
 
       card.addEventListener('pointerleave', () => {
+        card.dataset.hovered = '0';
         card.style.transform = '';
       });
     });
@@ -301,7 +320,7 @@
     camera.position.set(0, 0.35, 6.4);
 
     const globeGroup = new THREE.Group();
-    globeGroup.position.set(window.innerWidth > 980 ? 1.45 : 0, -0.15, 0);
+    globeGroup.position.set(window.innerWidth > 980 ? 1.85 : 0, -0.15, 0);
     scene.add(globeGroup);
 
     const RADIUS = 2.05;
@@ -498,7 +517,7 @@
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
-      globeGroup.position.x = window.innerWidth > 980 ? 1.45 : 0;
+      globeGroup.position.x = window.innerWidth > 980 ? 1.85 : 0;
     }, { passive: true });
 
     document.addEventListener('visibilitychange', () => {
